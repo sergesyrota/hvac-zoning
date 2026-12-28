@@ -64,7 +64,7 @@ assert($state->override_present && $t[3]->overrides == 1, 'override set');
 $t[3]->call = 'heat';
 for ($i = 0; $i < 30 && empty($state->watchdog_lockout); $i++) { minute($app, $state); }
 assert(!empty($state->watchdog_lockout), 'watchdog trips on frozen temperature');
-assert($i >= 29 && $i <= 31, "trips after ~30 min, got $i");
+assert($i >= 14 && $i <= 16, "trips after ~15 min, got $i");
 assert($t[3]->removes == 1 && !$state->override_present, 'override removed once');
 assert($v[1][0]->pos == 100 && $v[2][0]->pos == 100 && $v[3][0]->pos == 100, 'vents at default');
 minute($app, $state); minute($app, $state);
